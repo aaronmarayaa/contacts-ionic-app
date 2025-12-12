@@ -1,27 +1,53 @@
-#container {
-  text-align: center;
+ion-toolbar  {
+  --background: #000000;
 
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  ion-searchbar {
+    --border-radius: 0.6rem;
+    margin: 1rem 0.5rem;
+    width: 95%;
+  }
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+ion-segment {
+  padding: 0 2.5rem;
+
+  ion-segment-button {
+    --indicator-color: #269767;
+    --color-checked: #269767;
+  }
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+.contacts {
+  --background: #070707;
 
-  color: #8c8c8c;
+  ion-list {
+    padding: 0;
+    
+    ion-list-header {
+      --background: #070707;
+    }
 
-  margin: 0;
+    ion-item {
+      --background: #070707;
+
+      ion-label {
+        margin-left: 1rem;
+      }
+    }
+  }
+
+  ion-avatar {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
 }
 
-#container a {
-  text-decoration: none;
+ion-fab {
+  ion-fab-button {
+    --background: rgb(77, 77, 77);
+
+    ion-icon {
+      color: white;
+    }
+  }
 }
