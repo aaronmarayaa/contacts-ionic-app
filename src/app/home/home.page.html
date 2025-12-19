@@ -1,7 +1,9 @@
 <ion-header [translucent]="true" class="header">
   <ion-toolbar>
-    <ion-buttons>
-      <ion-button slot="start">Edit</ion-button>
+    <ion-buttons slot="start">
+      <ion-button (click)="toggleEdit()" id="open-delete">
+        {{ editMode ? 'Done' : 'Edit' }}
+      </ion-button>
     </ion-buttons>
     <ion-buttons slot="end">
       <ion-button >
@@ -26,26 +28,133 @@
 
 <ion-segment-view>
   <ion-segment-content id="phone">
+    <ion-content>
+      @for (group of listContacts; track group.letter) {
+        @for (contact of group.items; track $index) {
 
+          <div class="phone-info">
+    
+            <div class="phone-number">
+              <ion-icon
+                name="call"
+                [color]="contact.missedCall ? 'danger' : 'medium'">
+              </ion-icon>
+    
+              <div>
+                <ion-label>
+                  {{ contact.name }}
+                  @if (contact.missedCall) {
+                    <ion-badge color="danger">
+                      {{ contact.missedCount }}
+                    </ion-badge>
+                  } @else {
+                    <ion-badge color="medium">
+                      {{ contact.callCount }}
+                    </ion-badge>
+                  }
+                </ion-label>
+    
+                <p>
+                  <ion-icon name="id-card-outline"></ion-icon>
+                  mobile | Philippines {{contact.phone}}
+                </p>
+              </div>
+            </div>
+    
+            <ion-buttons>
+              <ion-button (click)="contactInfo(contact.name, contact.phone, $index)">
+                <ion-icon name="information-circle-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+    
+          </div>
+        }
+      }
+
+      <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="ion-padding">
+        <ion-fab-button id="open-pad" color="success">
+          <ion-icon name="keypad"></ion-icon>
+        </ion-fab-button>
+      </ion-fab>
+
+      <ion-modal
+        #dialPad
+        trigger="open-pad"
+        [initialBreakpoint]="0.55"
+        [breakpoints]="[0, 0.35, 0.6]"
+      >
+        <ng-template>
+          <ion-content class="dialpad-content">
+            @if (dialValue.length > 0) {
+              <ion-item lines="none" class="dial-input">
+                <ion-input
+                  [value]="dialValue"
+                  readonly
+                  type="number"
+                  >
+                </ion-input>
+              </ion-item>
+            }
+        
+            <div class="dialpad">
+              @for (key of keys; track key.number) {
+                <button (click)="pressKey(key)">
+                  <span class="number">{{ key.number }}</span>
+                  <small class="letters">{{ key.letters }}</small>
+                </button>
+              }
+            </div>
+        
+            <div class="actions">
+              <ion-button fill="clear" (click)="dialPad.dismiss()">
+                <ion-icon name="keypad"></ion-icon>
+              </ion-button>
+
+              <ion-button expand="block" class="callBtn">
+                <ion-icon name="call"></ion-icon>
+              </ion-button>
+
+              <ion-button fill="clear"
+                color="danger"
+                (click)="deleteLast()"
+                [disabled]="dialValue.length <= 0"
+              >
+                <ion-icon name="backspace-outline"></ion-icon>
+              </ion-button>
+            </div>
+        
+          </ion-content>
+        </ng-template>
+      </ion-modal>
+
+    </ion-content>
   </ion-segment-content>
   <ion-segment-content id="contacts">
     <ion-content [fullscreen]="true" class="contacts">
       <ion-list lines="none">
-        @for (contact of listContacts; track $index) {
-          @if (contact.items.length != 0) {
-            <ion-list-header>
-              {{ contact.letter }} 
-            </ion-list-header>
-            @for (names of contact.items; track $index) {
-              <ion-item button="true">
-                  <ion-avatar>
-                    <img alt="Silhouette of a person's head" 
-                      src="https://ionicframework.com/docs/img/demos/avatar.svg" 
-                    />
-                  </ion-avatar>
-                  <ion-label>
-                    {{names}}
-                  </ion-label>
+        @for (contact of listContacts; track contact.letter) {
+          @if (contact.items.length !== 0) {
+            <ion-list-header>{{ contact.letter }}</ion-list-header>
+      
+            @for (person of contact.items; track person.phone) {
+              <ion-item
+                [button]="!editMode"
+                (click)="editMode
+                  ? toggleSelection(person)
+                  : contactInfo(person.name, person.phone, $index)"
+              >
+                @if (editMode) {
+                  <ion-checkbox
+                    slot="start"
+                    [checked]="isSelected(person)">
+                  </ion-checkbox>
+                }
+      
+                <ion-avatar>
+                  <img [src]="getRandomIcon($index)" />
+                </ion-avatar>
+      
+                <ion-label>{{ person.name }}</ion-label>
               </ion-item>
             }
           }
@@ -57,14 +166,53 @@
           <ion-icon name="add"></ion-icon>
         </ion-fab-button>
       </ion-fab>
+
+      @if(editMode) {
+        <ion-fab vertical="bottom" horizontal="center" slot="fixed">
+          <ion-fab-button color="danger" (click)="deleteSelected()">
+            <ion-icon name="trash"></ion-icon>
+          </ion-fab-button>
+        </ion-fab>
+      }
     </ion-content>
+
+
+
   </ion-segment-content>
 </ion-segment-view>
 
-<ion-modal #modal trigger="open-modal" [initialBreakpoint]="0.25" [breakpoints]="[0, 0.25, 0.5, 0.75]">
+<ion-modal #modal trigger="open-modal" [initialBreakpoint]="0.35" [breakpoints]="[0, 0.35, 0.6]">
   <ng-template>
-    <ion-content>
-      Hello
+    <ion-content class="ion-padding">
+      <div class="modal-header">
+        <ion-buttons slot="start">
+          <ion-button (click)="modal.dismiss()">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+
+        <ion-title>New contact</ion-title>
+
+        <ion-buttons slot="end">
+          <ion-button [disabled]="!isFormValid()" (click)="saveContact()">
+            <ion-icon name="checkmark-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </div>
+      <ion-item lines="none">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-input placeholder="Name" [(ngModel)]="newName"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="call-outline" slot="start"></ion-icon>
+        <ion-input placeholder="Number" [(ngModel)]="newNumber" 
+          type="tel"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="11"
+        ></ion-input>
+      </ion-item>
     </ion-content>
   </ng-template>
 </ion-modal>

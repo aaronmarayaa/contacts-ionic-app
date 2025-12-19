@@ -1,0 +1,53 @@
+ion-toolbar {
+    --background: #000000;
+}
+
+ion-content {
+    --background: #000000;
+
+    .profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-option {
+        display: flex;
+        justify-content: space-around;
+        margin: 0 1rem;
+        ion-buttons {
+            display: flex;
+            flex-direction: column;
+
+            ion-button {
+                background-color: rgba(48, 48, 48, 0.47);
+                border-radius: 15rem;
+                padding: 0.5rem;
+                margin: 1rem;
+            }
+        }
+    }
+
+    .phone-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 3rem 1rem;
+
+        .phone-number {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        ion-label {
+            margin: 0;
+        }
+        p {
+            margin: 0;
+            font-size: 0.7rem;
+            color: rgba(72, 72, 72, 0.611);
+        }
+    }
+}
+

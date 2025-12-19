@@ -51,3 +51,118 @@ ion-fab {
     }
   }
 }
+
+ion-modal {
+  .modal-header {
+    display: flex;
+    text-align: center;
+    margin: 1rem 0;
+
+    ion-title {
+      font-size: 1rem;
+    }
+  }
+  
+  ion-content {
+    --background: #3f3f3f;
+  }
+  
+  ion-item {
+    --background: transparent;
+    --color: #e0e0e0;
+  }
+  
+  ion-input {
+    --color: #e0e0e0;
+    border-bottom: 1px solid #269767;
+  } 
+  ion-input:focus {
+    border-bottom: 1px solid red;
+  }
+  
+  ion-icon {
+    color: #bdbdbd;
+  }
+}
+
+ion-segment-content {
+  ion-content {
+    --background: black;
+
+    .phone-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem;
+    
+      .phone-number {
+          display: flex;
+          gap: 1rem;
+          align-items: center;
+      }
+    
+      ion-label {
+          margin: 0;
+          display: flex;
+          align-items: center;
+          padding-bottom: 10px;
+          gap: 5px;
+      }
+      p {
+          margin: 0;
+          font-size: 0.7rem;
+          color: rgba(72, 72, 72, 0.611);
+      }
+    }
+
+  }
+}
+
+.dialpad-content {
+  --background: #2b2b2b;
+}
+
+.dial-input {
+  text-align: center;
+
+  ion-input {
+    font-size: 24px;
+    text-align: center;
+    color: white;
+  }
+}
+
+.dialpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 16px;
+}
+
+.dialpad button {
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: center;
+}
+
+.number {
+  font-size: 28px;
+  display: block;
+}
+
+.letters {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+
+  .callBtn {
+    width: 50%;
+    --background: #28ca7d;
+  }
+}

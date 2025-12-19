@@ -1,30 +1,119 @@
- {
-  "names": [
-        { "letter": "A", "items": ["Aatrox"] },
-        { "letter": "B", "items": [] },
-        { "letter": "C", "items": ["Chris", "Cart"] },
-        { "letter": "D", "items": [] },
-        { "letter": "E", "items": [] },
-        { "letter": "F", "items": [] },
-        { "letter": "G", "items": [] },
-        { "letter": "H", "items": [] },
-        { "letter": "I", "items": [] },
-        { "letter": "J", "items": [] },
-        { "letter": "K", "items": [] },
-        { "letter": "L", "items": [] },
-        { "letter": "M", "items": [] },
-        { "letter": "N", "items": [] },
-        { "letter": "O", "items": [] },
-        { "letter": "P", "items": [] },
-        { "letter": "Q", "items": [] },
-        { "letter": "R", "items": [] },
-        { "letter": "S", "items": [] },
-        { "letter": "T", "items": [] },
-        { "letter": "U", "items": [] },
-        { "letter": "V", "items": [] },
-        { "letter": "W", "items": [] },
-        { "letter": "X", "items": [] },
-        { "letter": "Y", "items": [] },
-        { "letter": "Z", "items": [] }
-      ]      
-}
+{
+    "names": [
+      {
+        "letter": "A",
+        "items": [
+          { "name": "Aatrox", "phone": "09171234567", "callCount": 5, "missedCall": false, "missedCount": 0 },
+          { "name": "Alex", "phone": "09281234567", "callCount": 8, "missedCall": true, "missedCount": 2 },
+          { "name": "Anna", "phone": "09391234567", "callCount": 3, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      {
+        "letter": "B",
+        "items": [
+          { "name": "Brian", "phone": "09451234567", "callCount": 6, "missedCall": true, "missedCount": 1 },
+          { "name": "Bella", "phone": "09561234567", "callCount": 2, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      {
+        "letter": "C",
+        "items": [
+          { "name": "Chris", "phone": "09671234567", "callCount": 4, "missedCall": false, "missedCount": 0 },
+          { "name": "Cart", "phone": "09781234567", "callCount": 7, "missedCall": true, "missedCount": 3 },
+          { "name": "Cathy", "phone": "09891234567", "callCount": 1, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      {
+        "letter": "D",
+        "items": [
+          { "name": "Daniel", "phone": "09901234567", "callCount": 2, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      { "letter": "E", "items": [] },
+      {
+        "letter": "F",
+        "items": [
+          { "name": "Frank", "phone": "09182345678", "callCount": 5, "missedCall": true, "missedCount": 1 }
+        ]
+      },
+      {
+        "letter": "G",
+        "items": [
+          { "name": "George", "phone": "09293456789", "callCount": 3, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      { "letter": "H", "items": [] },
+      {
+        "letter": "I",
+        "items": [
+          { "name": "Ian", "phone": "09304567890", "callCount": 2, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      {
+        "letter": "J",
+        "items": [
+          { "name": "John", "phone": "09415678901", "callCount": 10, "missedCall": true, "missedCount": 4 },
+          { "name": "Jane", "phone": "09526789012", "callCount": 4, "missedCall": false, "missedCount": 0 },
+          { "name": "Jax", "phone": "09637890123", "callCount": 6, "missedCall": true, "missedCount": 1 }
+        ]
+      },
+      { "letter": "K", "items": [] },
+      {
+        "letter": "L",
+        "items": [
+          { "name": "Liam", "phone": "09748901234", "callCount": 3, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      {
+        "letter": "M",
+        "items": [
+          { "name": "Mark", "phone": "09859012345", "callCount": 7, "missedCall": true, "missedCount": 2 },
+          { "name": "Mia", "phone": "09960123456", "callCount": 2, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      { "letter": "N", "items": [] },
+      {
+        "letter": "O",
+        "items": [
+          { "name": "Olivia", "phone": "09171239876", "callCount": 4, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      { "letter": "P", "items": [] },
+      { "letter": "Q", "items": [] },
+      {
+        "letter": "R",
+        "items": [
+          { "name": "Ryan", "phone": "09282349876", "callCount": 5, "missedCall": true, "missedCount": 1 }
+        ]
+      },
+      {
+        "letter": "S",
+        "items": [
+          { "name": "Sarah", "phone": "09393459876", "callCount": 3, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      { "letter": "T", "items": [] },
+      { "letter": "U", "items": [] },
+      {
+        "letter": "V",
+        "items": [
+          { "name": "Victor", "phone": "09404569876", "callCount": 2, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      {
+        "letter": "W",
+        "items": [
+          { "name": "William", "phone": "09515679876", "callCount": 6, "missedCall": true, "missedCount": 2 }
+        ]
+      },
+      { "letter": "X", "items": [] },
+      {
+        "letter": "Y",
+        "items": [
+          { "name": "Yvonne", "phone": "09626789876", "callCount": 1, "missedCall": false, "missedCount": 0 }
+        ]
+      },
+      { "letter": "Z", "items": [] }
+    ]
+  }
+  

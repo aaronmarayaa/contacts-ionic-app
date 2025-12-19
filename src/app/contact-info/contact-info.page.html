@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button >
+        <ion-icon name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="profile">
+    <ion-avatar>
+      <img [src]="getRandomIcon()" alt="">
+    </ion-avatar>
+    <h2>{{contact}}</h2>
+  </div>
+  <div class="contact-option">
+    <ion-buttons>
+      <ion-button>
+        <ion-icon name="call"></ion-icon>
+      </ion-button>
+      <ion-label>Call</ion-label>
+    </ion-buttons>
+    <ion-buttons>
+      <ion-button>
+        <ion-icon name="chatbox-ellipses"></ion-icon>
+      </ion-button>
+      <ion-label>Message</ion-label>
+    </ion-buttons>
+    <ion-buttons>
+      <ion-button>
+        <ion-icon name="videocam"></ion-icon>
+      </ion-button>
+      <ion-label>Video</ion-label>
+    </ion-buttons>
+  </div>
+  <div class="phone-info">
+    <div class="phone-number">
+      <ion-icon name="call"></ion-icon>
+      <div>
+        <ion-label>{{phone}}</ion-label>
+        <p>mobile | Philippines</p>
+      </div>
+    </div>
+    <ion-buttons>
+      <ion-button>
+        <ion-icon name="chatbox-ellipses"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </div>
+</ion-content>
